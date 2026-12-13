@@ -2,32 +2,80 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://blog.ryukiy.net/tags/ai/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/post/2026/12/ai_obsidian_knowledge_work/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/ai-%E6%B4%BB%E7%94%A8/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/categories/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/obsidian/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/post/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/categories/technology/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/%E7%9F%A5%E7%9A%84%E7%94%9F%E7%94%A3/</loc>
+    <lastmod>2026-12-13T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88/</loc>
+    <lastmod>2026-12-12T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/ai-%E7%B5%84%E7%B9%94/</loc>
+    <lastmod>2026-12-12T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/post/2026/12/ai_organization_quality/</loc>
+    <lastmod>2026-12-12T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/categories/strategy/</loc>
+    <lastmod>2026-12-12T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86/</loc>
+    <lastmod>2026-12-12T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/post/2026/12/agent_token_optimization/</loc>
+    <lastmod>2026-12-11T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/codex/</loc>
+    <lastmod>2026-12-11T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3/</loc>
+    <lastmod>2026-12-11T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/claude/</loc>
+    <lastmod>2026-12-10T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/</loc>
+    <lastmod>2026-12-10T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/post/2026/12/why_ai_organization/</loc>
+    <lastmod>2026-12-09T06:00:00+09:00</lastmod>
+  </url><url>
+    <loc>https://blog.ryukiy.net/tags/%E5%83%8D%E3%81%8D%E6%96%B9/</loc>
+    <lastmod>2026-12-09T06:00:00+09:00</lastmod>
+  </url><url>
     <loc>https://blog.ryukiy.net/tags/azure-stack-hci/</loc>
     <lastmod>2023-05-25T06:01:00+09:00</lastmod>
   </url><url>
     <loc>https://blog.ryukiy.net/post/2023/05/whats-is-azshci/</loc>
     <lastmod>2023-05-25T06:01:00+09:00</lastmod>
   </url><url>
-    <loc>https://blog.ryukiy.net/categories/</loc>
-    <lastmod>2023-05-25T06:01:00+09:00</lastmod>
-  </url><url>
-    <loc>https://blog.ryukiy.net/post/</loc>
-    <lastmod>2023-05-25T06:01:00+09:00</lastmod>
-  </url><url>
-    <loc>https://blog.ryukiy.net/</loc>
-    <lastmod>2023-05-25T06:01:00+09:00</lastmod>
-  </url><url>
-    <loc>https://blog.ryukiy.net/tags/</loc>
-    <lastmod>2023-05-25T06:01:00+09:00</lastmod>
-  </url><url>
-    <loc>https://blog.ryukiy.net/categories/technology/</loc>
-    <lastmod>2023-05-25T06:01:00+09:00</lastmod>
-  </url><url>
     <loc>https://blog.ryukiy.net/tags/%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9/</loc>
     <lastmod>2023-05-25T06:01:00+09:00</lastmod>
-  </url><url>
-    <loc>https://blog.ryukiy.net/categories/strategy/</loc>
-    <lastmod>2022-07-06T12:21:00+09:00</lastmod>
   </url><url>
     <loc>https://blog.ryukiy.net/post/2022/07/critical-issue/</loc>
     <lastmod>2022-07-06T12:21:00+09:00</lastmod>

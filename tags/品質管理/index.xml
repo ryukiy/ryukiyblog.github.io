@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>品質管理 on RyukiY&#39;s Blog</title>
+		<link>https://blog.ryukiy.net/tags/%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86/</link>
+		<description>Recent content in 品質管理 on RyukiY&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>ja-JP</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 12 Dec 2026 06:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://blog.ryukiy.net/tags/%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI 組織が生み出す成果物の品質をどう管理するか</title>
+				<link>https://blog.ryukiy.net/post/2026/12/ai_organization_quality/</link>
+				<pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/ai_organization_quality/</guid>
+				<description>&lt;p&gt;AI を組織として動かす仕組みを作り、実際の仕事に使い始めてみて、最初にぶつかった大きな壁は「品質」でした。複数の AI に分担させれば良いものができるだろう、と期待していたのですが、現実はそう簡単ではありませんでした。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Claude on RyukiY&#39;s Blog</title>
+		<link>https://blog.ryukiy.net/tags/claude/</link>
+		<description>Recent content in Claude on RyukiY&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>ja-JP</language>
+		
+		
+		
+		
+			<lastBuildDate>Thu, 10 Dec 2026 06:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://blog.ryukiy.net/tags/claude/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Claude と Codex を組み合わせた AI 組織の設計と実装</title>
+				<link>https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/</link>
+				<pubDate>Thu, 10 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/</guid>
+				<description>&lt;p&gt;前回の記事「なぜ僕は AI で『仮想組織』を作ろうと思ったのか」では、AI を組織として使いたいと考えた理由を書きました。今回は、実際にどのような構成で動かしているのか、そしてそこに至るまでに構成がどう変わったのかを紹介します。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

@@ -372,7 +372,7 @@
 <p>アプリケーション、ファイル システム、ディスク ドライバ、ハード ディスクなどの各モジュール間で IO の受け渡しが行われ、図の中の「I/O Request Packet（略して IRP）」と呼ばれるものが IO を受け渡すためのバケツです。OS の中では IRP のバケツリレーが常に行われており、今回の検証で利用している Iometer が生成した IO 負荷もバケツリレーで処理されます。</p>
 <p>IO のバケツリレーに関しては、詳細な解説が以下のドキュメントとして公開されています。より詳細にディスク IO の仕組みを知りたい方は、下記のドキュメントをご覧ください。</p>
 <p>How Basic Disks and Volumes Work<br>
-<a href="https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739412(v=ws.10)">https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739412(v=ws.10)</a></p>
+<a href="https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739412%28v=ws.10%29">https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2003/cc739412(v=ws.10)</a></p>
 <p>Windows Server 2003 時代の記事ですので情報は古いですが、ディスクの IO に関する処理の考え方は最近のバージョンの Windows でも同様です。上記したバケツリレーの図は、公開ドキュメントに掲載の「Basic Disk and Volume Input/Output (I/O) Processes」の図を簡略化したものです。</p>
 <h2 id="io-を運ぶバケツの大きさによってスループットは変化する">IO を運ぶバケツの大きさによってスループットは変化する</h2>
 <p>Iometer で 1TB の Premium SSD のディスクに 4 KB 100% Read / 0% Random の負荷をかけたところ、5,000 IOPS が得られ、スループットは約 21 MB/秒という計測結果が得られました。今度は、1TB の Premium SSD のディスクに 64 KB 100% Read / 0% Random の負荷をかけて IOPS/スループットを測定します。</p>
@@ -436,13 +436,13 @@
 <h2 id="アプリケーションが扱うデータの特性を把握する">アプリケーションが扱うデータの特性を把握する</h2>
 <p>データベースのように高いディスク パフォーマンスを必要とするソフトウェアは、大抵の場合、ディスクの読み込み・書き込みに関するチューニング ガイドが提供されています。例えば、以下は SQL Server が利用するディスクのパフォーマンス ガイドになります。古い情報になりますが、ディスクのチューニングに関する知識としては現在でも通用する内容ですので、ご参考ください。</p>
 <p>SQL Server 2008 のためのディスク パーティション アライメント ベスト プラクティス<br>
-<a href="https://docs.microsoft.com/ja-jp/previous-versions/sql/sql-server-2008/dd758814(v=sql.100)">https://docs.microsoft.com/ja-jp/previous-versions/sql/sql-server-2008/dd758814(v=sql.100)</a></p>
+<a href="https://docs.microsoft.com/ja-jp/previous-versions/sql/sql-server-2008/dd758814%28v=sql.100%29">https://docs.microsoft.com/ja-jp/previous-versions/sql/sql-server-2008/dd758814(v=sql.100)</a></p>
 <p>ディスクのスループットが高ければシステム全体のパフォーマンスが必ず上がるというわけでもありません。例えば、サイズが 4KB 以下のファイルを大量に読み込み・書き込みするようなアプリケーションでは、スループットよりも IOPS（データの読み込み・書き込み回数）の数値を重視してパフォーマンスをチューニングすることで、システム全体のパフォーマンスが改善されることが考えられます。</p>
 <p>クラウドの利点として、検証のための環境を素早く簡単に低コストで構築できるという点が挙げられます。読み込み・書き込みサイズの理論的な数字を机上で計算する作業に工数を使うより、クラウドでテスト環境を構築し、実際に負荷テストを実施することでパフォーマンス データを測定することをお勧めします。</p>
 <h2 id="64-kb-と-256-kb-の検証結果に差異がない理由">64 KB と 256 KB の検証結果に差異がない理由</h2>
 <p>最後に、上述したテスト ケースの中で、読み込みサイズが 64 KB と 256 KB のケースで得られたスループットの結果が両ケースとも約 200 MB/秒になった原因について説明します。</p>
 <p>このようなテスト パターンで計測を行った場合、一般的には読み込みサイズが 256 KB の方が高いスループットが得られます。今回の検証で 64 KB と 256 KB のケースで得られたスループットが同じ値になった原因は、1TB の Premium SSD では、ディスク一台あたりの最大 IOPS に 5,000、最大スループットに 200 MB/秒という上限が設定されているためです。</p>
-<p>5,000 を超えた IOPS、200 MB/秒を超えたスループットが必要になった場合には、複数台のディスクを Azure VM に接続し、<a href="https://docs.microsoft.com/ja-jp/previous-versions/windows/server/hh831739(v=ws.11)">記憶域プール</a>などを用いて 1 つの論理ディスクとして束ねることにより、IOPS/スループット性能を確保します。</p>
+<p>5,000 を超えた IOPS、200 MB/秒を超えたスループットが必要になった場合には、複数台のディスクを Azure VM に接続し、<a href="https://docs.microsoft.com/ja-jp/previous-versions/windows/server/hh831739%28v=ws.11%29">記憶域プール</a>などを用いて 1 つの論理ディスクとして束ねることにより、IOPS/スループット性能を確保します。</p>
 <p>加えて、<a href="/post/2015/06/premium-storage-part1/">前回の記事</a>でも説明した通り、Azure VM のサイズに対しても IOPS とスループットの上限が設定されています。本記事での検証では、Azure VM のサイズに Standard_D16s_v3 を指定しています。適切なサイズの Premium SSD を使用しているにもかかわらず、思うようなパフォーマンスが得られない場合には、Azure VM のサイズを確認してみてください。</p>
 <p>参考情報：<br>
 Azure の Windows 仮想マシンのサイズ<br>
@@ -568,6 +568,30 @@ Azure の Windows 仮想マシンのサイズ<br>
                         
                         
                         
+                        <a href="/tags/ai" title="ai">
+                            ai
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88" title="ai エージェント">
+                            ai エージェント
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E6%B4%BB%E7%94%A8" title="ai 活用">
+                            ai 活用
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E7%B5%84%E7%B9%94" title="ai 組織">
+                            ai 組織
+                        </a>
+                        
+                        
+                        
                         
                         
                         <a href="/tags/azure-storage" title="azure storage">
@@ -586,6 +610,14 @@ Azure の Windows 仮想マシンのサイズ<br>
                         
                         
                         
+                        
+                        
+                        <a href="/tags/codex" title="codex">
+                            codex
+                        </a>
+                        
+                        
+                        
                         <a href="/tags/iops" title="iops">
                             iops
                         </a>
@@ -597,6 +629,8 @@ Azure の Windows 仮想マシンのサイズ<br>
                         <a href="/tags/microsoft-azure" title="microsoft azure">
                             microsoft azure
                         </a>
+                        
+                        
                         
                         
                         
@@ -653,6 +687,14 @@ Azure の Windows 仮想マシンのサイズ<br>
                         <a href="/tags/%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97" title="セットアップ">
                             セットアップ
                         </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
                         
                         
                         

@@ -10,9 +10,44 @@
 		
 		
 		
-			<lastBuildDate>Thu, 25 May 2023 06:01:00 +0900</lastBuildDate>
+			<lastBuildDate>Sun, 13 Dec 2026 06:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://blog.ryukiy.net/post/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI と Obsidian を活用した知的活動支援環境の構築</title>
+				<link>https://blog.ryukiy.net/post/2026/12/ai_obsidian_knowledge_work/</link>
+				<pubDate>Sun, 13 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/ai_obsidian_knowledge_work/</guid>
+				<description>&lt;p&gt;これまでの記事では、AI を組織として動かして仕事を任せる取り組みについて書いてきました。今回は少し視点を変えて、仕事ではなく、個人の知的活動を AI で支える環境づくりについて紹介します。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>AI 組織が生み出す成果物の品質をどう管理するか</title>
+				<link>https://blog.ryukiy.net/post/2026/12/ai_organization_quality/</link>
+				<pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/ai_organization_quality/</guid>
+				<description>&lt;p&gt;AI を組織として動かす仕組みを作り、実際の仕事に使い始めてみて、最初にぶつかった大きな壁は「品質」でした。複数の AI に分担させれば良いものができるだろう、と期待していたのですが、現実はそう簡単ではありませんでした。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>AI エージェントのトークン消費が増大する原因と対策</title>
+				<link>https://blog.ryukiy.net/post/2026/12/agent_token_optimization/</link>
+				<pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/agent_token_optimization/</guid>
+				<description>&lt;p&gt;AI エージェントを複数組み合わせて仕事をさせるようになって、AI 同士をつなぐ「仲介役」の負荷が気になり始めました。実際にログを集計してみると、仕事をしている AI だけでなく、仲介役の AI もかなりのトークンを消費していることが分かりました。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Claude と Codex を組み合わせた AI 組織の設計と実装</title>
+				<link>https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/</link>
+				<pubDate>Thu, 10 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/</guid>
+				<description>&lt;p&gt;前回の記事「なぜ僕は AI で『仮想組織』を作ろうと思ったのか」では、AI を組織として使いたいと考えた理由を書きました。今回は、実際にどのような構成で動かしているのか、そしてそこに至るまでに構成がどう変わったのかを紹介します。&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>なぜ僕は AI で「仮想組織」を作ろうと思ったのか</title>
+				<link>https://blog.ryukiy.net/post/2026/12/why_ai_organization/</link>
+				<pubDate>Wed, 09 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/why_ai_organization/</guid>
+				<description>&lt;p&gt;久しぶりの更新になります。ここ最近、生成 AI を「質問に答えてくれる道具」としてではなく、「仕事を任せられる組織」として使えないかを試しています。この記事では、なぜそう考えたのか、何を目指したのかをまとめてみました。具体的な構成や運用で分かったことは、続く記事で紹介します。&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Azure Stack HCI とは何か？</title>
 				<link>https://blog.ryukiy.net/post/2023/05/whats-is-azshci/</link>

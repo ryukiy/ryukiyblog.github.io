@@ -10,9 +10,86 @@
 		
 		
 		
-			<lastBuildDate>Thu, 25 May 2023 06:01:00 +0900</lastBuildDate>
+			<lastBuildDate>Sun, 13 Dec 2026 06:00:00 +0900</lastBuildDate>
 		
 			<atom:link href="https://blog.ryukiy.net/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI</title>
+				<link>https://blog.ryukiy.net/tags/ai/</link>
+				<pubDate>Sun, 13 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/ai/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AI 活用</title>
+				<link>https://blog.ryukiy.net/tags/ai-%E6%B4%BB%E7%94%A8/</link>
+				<pubDate>Sun, 13 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/ai-%E6%B4%BB%E7%94%A8/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Obsidian</title>
+				<link>https://blog.ryukiy.net/tags/obsidian/</link>
+				<pubDate>Sun, 13 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/obsidian/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>知的生産</title>
+				<link>https://blog.ryukiy.net/tags/%E7%9F%A5%E7%9A%84%E7%94%9F%E7%94%A3/</link>
+				<pubDate>Sun, 13 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/%E7%9F%A5%E7%9A%84%E7%94%9F%E7%94%A3/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AI エージェント</title>
+				<link>https://blog.ryukiy.net/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88/</link>
+				<pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>AI 組織</title>
+				<link>https://blog.ryukiy.net/tags/ai-%E7%B5%84%E7%B9%94/</link>
+				<pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/ai-%E7%B5%84%E7%B9%94/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>品質管理</title>
+				<link>https://blog.ryukiy.net/tags/%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86/</link>
+				<pubDate>Sat, 12 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Codex</title>
+				<link>https://blog.ryukiy.net/tags/codex/</link>
+				<pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/codex/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>トークン</title>
+				<link>https://blog.ryukiy.net/tags/%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3/</link>
+				<pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Claude</title>
+				<link>https://blog.ryukiy.net/tags/claude/</link>
+				<pubDate>Thu, 10 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/claude/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>働き方</title>
+				<link>https://blog.ryukiy.net/tags/%E5%83%8D%E3%81%8D%E6%96%B9/</link>
+				<pubDate>Wed, 09 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/tags/%E5%83%8D%E3%81%8D%E6%96%B9/</guid>
+				<description></description>
+			</item>
 			<item>
 				<title>Azure Stack HCI</title>
 				<link>https://blog.ryukiy.net/tags/azure-stack-hci/</link>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>トークン on RyukiY&#39;s Blog</title>
+		<link>https://blog.ryukiy.net/tags/%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3/</link>
+		<description>Recent content in トークン on RyukiY&#39;s Blog</description>
+		<generator>Hugo</generator>
+		<language>ja-JP</language>
+		
+		
+		
+		
+			<lastBuildDate>Fri, 11 Dec 2026 06:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="https://blog.ryukiy.net/tags/%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>AI エージェントのトークン消費が増大する原因と対策</title>
+				<link>https://blog.ryukiy.net/post/2026/12/agent_token_optimization/</link>
+				<pubDate>Fri, 11 Dec 2026 06:00:00 +0900</pubDate>
+				<guid>https://blog.ryukiy.net/post/2026/12/agent_token_optimization/</guid>
+				<description>&lt;p&gt;AI エージェントを複数組み合わせて仕事をさせるようになって、AI 同士をつなぐ「仲介役」の負荷が気になり始めました。実際にログを集計してみると、仕事をしている AI だけでなく、仲介役の AI もかなりのトークンを消費していることが分かりました。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

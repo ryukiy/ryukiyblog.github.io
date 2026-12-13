@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <script>
+    (function() {
+        
+        
+        const autoTheme = false;
+        if (autoTheme) {
+            document.documentElement.setAttribute('data-auto-theme', 'true');
+        }
+
+        const theme = localStorage.getItem('cleanwhite-theme') ||
+                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+    </script>
+
+    
+    <meta name="google-adsense-account" content="ca-pub-8022500513672072">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8022500513672072"
+     crossorigin="anonymous"></script>
+
+    
+    <meta property="og:site_name" content="RyukiY&#39;s Blog">
+    <meta property="og:type" content="article">
+
+    
+    <meta property="og:image" content="https://blog.ryukiy.net//img/cover.jpg">
+    <meta property="twitter:image" content="https://blog.ryukiy.net//img/cover.jpg" />
+    
+
+    
+    <meta name="title" content="AI エージェントのトークン消費が増大する原因と対策" />
+    <meta property="og:title" content="AI エージェントのトークン消費が増大する原因と対策" />
+    <meta property="twitter:title" content="AI エージェントのトークン消費が増大する原因と対策" />
+    
+
+    
+    <meta name="description" content="AI エージェントを組み合わせた構成で、仲介役の AI がトークンを消費していた原因の分析と、その対策について解説します">
+    <meta property="og:description" content="AI エージェントを組み合わせた構成で、仲介役の AI がトークンを消費していた原因の分析と、その対策について解説します" />
+    <meta property="twitter:description" content="AI エージェントを組み合わせた構成で、仲介役の AI がトークンを消費していた原因の分析と、その対策について解説します" />
+    
+
+    <meta property="og:url" content="https://blog.ryukiy.net/post/2026/12/agent_token_optimization/" />
+
+    
+    <meta property="twitter:card" content="summary" />
+    
+    
+
+    <meta name="keyword"  content="Ryuki Yoshimatsu, 吉松龍輝, Microsoft Azure,Windows,CISSP">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>AI エージェントのトークン消費が増大する原因と対策 | RyukiY&#39;s Blog</title>
+
+    <link rel="canonical" href="/post/2026/12/agent_token_optimization/">
+
+    
+
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    
+    <link rel="stylesheet" href="/css/hugo-theme-cleanwhite.css">
+
+    
+    <link rel="stylesheet" href="/css/theme-variables.css">
+
+    
+    <link rel="stylesheet" href="/css/zanshang.min.css">
+
+    
+    <link rel="stylesheet" href="/css/font-awesome.all.min.css">
+
+    
+    
+    
+    <link rel="stylesheet" href="https://blog.ryukiy.net/css/mystyle.css">
+
+    
+    <script src="/js/jquery.min.js"></script>
+
+    
+    <script src="/js/bootstrap.min.js"></script>
+
+    
+    <script src="/js/hux-blog.min.js"></script>
+
+    
+    <script src="/js/lazysizes.min.js"></script>
+
+    
+    
+
+</head>
+
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV7HENVSR"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-NSV7HENVSR');
+        }
+      </script>
+
+
+
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+
+    <div class="container-fluid">
+        
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">RyukiY&#39;s Blog</a>
+        </div>
+
+        
+        
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">All Posts</a>
+                    </li>
+                    
+                        
+                        <li>
+                            <a href="/categories/strategy/">strategy</a>
+                        </li>
+                        
+                        <li>
+                            <a href="/categories/technology/">technology</a>
+                        </li>
+                        
+                    
+
+		            
+                        <li><a href="/archive//">ARCHIVE</a></li>
+                    
+                        <li><a href="/about/">ABOUT</a></li>
+                    
+                    
+		            <li>
+                        <a href="#" id="theme-toggle" title="Toggle dark mode" style="opacity: 0;">
+                            <i class="fa fa-moon"></i>
+                            <i class="fa fa-sun" style="display: none;"></i>
+                        </a>
+		           </li>
+                    <script>
+                    (function() {
+                        
+                        var theme = localStorage.getItem('cleanwhite-theme') ||
+                                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                        var toggleBtn = document.getElementById('theme-toggle');
+                        if (toggleBtn) {
+                            var moonIcon = toggleBtn.querySelector('.fa-moon');
+                            var sunIcon = toggleBtn.querySelector('.fa-sun');
+
+                            if (theme === 'dark') {
+                                if (moonIcon) moonIcon.style.display = 'none';
+                                if (sunIcon) sunIcon.style.display = 'inline';
+                                toggleBtn.setAttribute('title', 'Switch to light mode');
+                            } else {
+                                if (moonIcon) moonIcon.style.display = 'inline';
+                                if (sunIcon) sunIcon.style.display = 'none';
+                                toggleBtn.setAttribute('title', 'Switch to dark mode');
+                            }
+
+                            
+                            requestAnimationFrame(function() {
+                                toggleBtn.style.transition = 'opacity 0.2s ease';
+                                toggleBtn.style.opacity = '1';
+                            });
+                        }
+                    })();
+                    </script>
+                    
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+    
+</nav>
+<script>
+    
+    
+    
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    $toggle.addEventListener('click', handleMagic)
+    function handleMagic(e){
+        if ($navbar.className.indexOf('in') > 0) {
+        
+            $navbar.className = " ";
+            
+            setTimeout(function(){
+                
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        }else{
+        
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        var navLinks = document.querySelectorAll('.navbar-collapse a');
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if ($navbar.className.indexOf('in') > 0) {
+                    
+                    $navbar.className = " ";
+                    setTimeout(function(){
+                        if($navbar.className.indexOf('in') < 0) {
+                            $collapse.style.height = "0px"
+                        }
+                    },400)
+                }
+            });
+        });
+    });
+</script>
+
+
+
+
+<style type="text/css">
+    header.intro-header {
+        background-image: url('/img/cover.jpg')
+    }
+</style>
+
+<header class="intro-header" >
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/ai" title="AI">
+                            AI
+                        </a>
+                        
+                        <a class="tag" href="/tags/ai-%E6%B4%BB%E7%94%A8" title="AI 活用">
+                            AI 活用
+                        </a>
+                        
+                        <a class="tag" href="/tags/ai-%E7%B5%84%E7%B9%94" title="AI 組織">
+                            AI 組織
+                        </a>
+                        
+                        <a class="tag" href="/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88" title="AI エージェント">
+                            AI エージェント
+                        </a>
+                        
+                        <a class="tag" href="/tags/codex" title="Codex">
+                            Codex
+                        </a>
+                        
+                        <a class="tag" href="/tags/%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3" title="トークン">
+                            トークン
+                        </a>
+                        
+                    </div>
+                    <h1>AI エージェントのトークン消費が増大する原因と対策</h1>
+                    <h2 class="subheading"></h2>
+                    <span class="meta">
+                        
+                            Posted by 
+                            
+                                Ryuki Yoshimatsu
+                             
+                            on 
+                            Friday, December 11, 2026
+                            
+                            
+                            
+                            
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+
+<article>
+    <div class="container">
+        <div class="row">
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                
+                
+
+                <p>AI エージェントを複数組み合わせて仕事をさせるようになって、AI 同士をつなぐ「仲介役」の負荷が気になり始めました。実際にログを集計してみると、仕事をしている AI だけでなく、仲介役の AI もかなりのトークンを消費していることが分かりました。</p>
+<p>この記事では、そのときに何が起きていたのか、どう考えて構成を変えたのか、そこから得た教訓をまとめます。AI 組織全体の構成については「Claude と Codex を組み合わせた AI 組織の設計と実装」に書いたので、ここではトークン消費の話に絞ります。</p>
+<h2 id="何が起きていたのか">何が起きていたのか？</h2>
+<p>本番運用を始めた当初、司令塔の Claude から Worker の Codex を動かす経路は次のようになっていました。</p>
+<pre style="background-color: #111 !important; color: #fff !important;">以前：Claude → PowerShell → Codex CLI（MCP Executor）→ Desktop MCP → Codex Worker</pre>
+<p>Worker の生成、状態の確認、完了の待機、結果の取得といった操作は、すべて仲介役の Executor を通して行っていました。問題は、この Executor 自体も AI モデルとして動いていたことです。</p>
+<p>つまり、Worker に一つ仕事を頼むと、次のようなことが起こります。</p>
+<ol>
+<li>Executor を起動し、「Worker を作って、この指示を渡して」と依頼する</li>
+<li>Executor を起動し、「Worker の状態を確認して」と依頼する（完了するまで繰り返す）</li>
+<li>Executor を起動し、「Worker の結果を取得して」と依頼する</li>
+</ol>
+<p>Worker 本体の推論とは別に、そのたびに Executor のモデルにも入力が発生します。AI モデルは呼び出されるたびに、指示や必要な文脈をあらためて入力として受け取るので、仲介の回数が増えるほど入力も積み上がっていきます。</p>
+<p>人間の組織に例えると、担当者に仕事を頼むたびに秘書を通して依頼し、「終わった？」と確認するのも秘書に頼み、結果を受け取るのも秘書経由で行っているようなものです。しかもその秘書は、頼まれるたびに状況を一から読み直してから動いている、という状態でした。</p>
+<h2 id="実際にどれくらい消費していたのか">実際にどれくらい消費していたのか？</h2>
+<p>本番運用を始めた翌日（12 月 8 日）、その日の Executor の実行記録をローカルのログから集計してみました。対象は、その日に実行された Executor 45 回です（うち使用量の記録が残っていたのは 44 回）。</p>
+<table>
+	<thead>
+			<tr>
+					<th>項目</th>
+					<th>トークン数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>入力</td>
+					<td>3,338,817（うちキャッシュ済み 2,944,128）</td>
+			</tr>
+			<tr>
+					<td>出力</td>
+					<td>25,828</td>
+			</tr>
+			<tr>
+					<td>合計</td>
+					<td>3,364,645</td>
+			</tr>
+	</tbody>
+</table>
+<p>消費のほぼすべてが入力で、出力は 1% 未満でした。Executor は「Worker に何かを伝える」より、「状況を読み込む」ことにトークンを使っていたことになります。</p>
+<p>これを Executor が行った操作の種類ごとに分けると、次のようになりました。</p>
+<table>
+	<thead>
+			<tr>
+					<th>操作の種類</th>
+					<th>回数</th>
+					<th>合計トークン</th>
+					<th>割合</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>完了待機（wait_threads）</td>
+					<td>20</td>
+					<td>1,280,069</td>
+					<td>38.0%</td>
+			</tr>
+			<tr>
+					<td>スレッドの読み取り（read_thread）</td>
+					<td>8</td>
+					<td>534,302</td>
+					<td>15.9%</td>
+			</tr>
+			<tr>
+					<td>プロジェクト一覧の取得（list_projects）</td>
+					<td>6</td>
+					<td>345,784</td>
+					<td>10.3%</td>
+			</tr>
+			<tr>
+					<td>スレッド一覧の取得（list_threads）</td>
+					<td>1</td>
+					<td>66,140</td>
+					<td>2.0%</td>
+			</tr>
+			<tr>
+					<td><strong>参照・待機 小計</strong></td>
+					<td><strong>35</strong></td>
+					<td><strong>2,226,295</strong></td>
+					<td><strong>66.2%</strong></td>
+			</tr>
+			<tr>
+					<td>スレッドの作成（create_thread）</td>
+					<td>7</td>
+					<td>599,115</td>
+					<td>17.8%</td>
+			</tr>
+			<tr>
+					<td>指示の送信（send_message_to_thread）</td>
+					<td>3</td>
+					<td>539,235</td>
+					<td>16.0%</td>
+			</tr>
+			<tr>
+					<td><strong>生成・追加指示 小計</strong></td>
+					<td><strong>10</strong></td>
+					<td><strong>1,138,350</strong></td>
+					<td><strong>33.8%</strong></td>
+			</tr>
+	</tbody>
+</table>
+<p>Worker を作ったり指示を送ったりする操作よりも、「終わった？」と待つ、状況を読みに行く、といった参照・待機の操作が全体の約 3 分の 2 を占めていました。特に完了待機だけで約 4 割です。仕事の中身ではなく、「待っている」「確認している」ことにトークンを使っていたわけです。これはちょっともったいない。また、1 回の呼び出しあたりの入力は、どの操作でも平均で 5 万〜18 万トークン程度ありました。</p>
+<p>いくつか補足しておきます。</p>
+<ul>
+<li>これはローカルに残っていたトークンの記録値で、利用枠や課金の量そのものではありません。入力の約 88% はキャッシュ済みの入力です。</li>
+<li>集計したのは Executor 側だけです。同じ日の Worker 側の消費も集計しようとしましたが、解析スクリプトがうまく動かず、Executor と Worker の比率は出せていません。</li>
+</ul>
+<p>では、仲介役を挟まずに Worker を直接起動すると、1 回あたりどれくらいの入力が発生するのか。CLI から直接起動する方式に切り替えて最初に行った単純な動作確認では、1 回の実行の使用量は次のとおりでした。</p>
+<table>
+	<thead>
+			<tr>
+					<th>項目</th>
+					<th>トークン数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>入力</td>
+					<td>19,110（うちキャッシュ済み 13,696）</td>
+			</tr>
+			<tr>
+					<td>出力</td>
+					<td>11</td>
+			</tr>
+			<tr>
+					<td>合計</td>
+					<td>19,121</td>
+			</tr>
+	</tbody>
+</table>
+<p>ただし、これは出力がわずか 11 トークンの単純な動作テストです。実際の業務で Executor を使っていたときの記録とは作業内容も条件も違うので、この二つを並べて「何%削減できた」と言うことはできません。ここで伝えたいのは削減率ではなく、<strong>僕の環境では、ほとんど何もしない単純な動作テストでも約 1.9 万トークンの入力が発生した</strong>ということです（設定や指示の内容によって変わる数値です）。仲介役が呼び出しを何度も繰り返せば、それだけで消費が積み上がっていきます。</p>
+<h2 id="対策仲介をやめて直接呼ぶ">対策：仲介をやめて、直接呼ぶ</h2>
+<p>対策として、仲介役の Executor をやめ、司令塔が Codex CLI の非対話モード（<code>codex exec</code>）を直接起動する方式に切り替えました。</p>
+<pre style="background-color: #111 !important; color: #fff !important;">現在：Claude → PowerShell → codex exec → Codex Worker</pre>
+<p>考え方はシンプルで、「単純な制御に、毎回 AI の判断は必要か？」という問いです。</p>
+<ul>
+<li>Worker を起動する → コマンドを実行すればよい</li>
+<li>完了を待つ → プロセスの終了を待てばよい</li>
+<li>結果を受け取る → 出力ファイルを読めばよい</li>
+<li>成功したか判定する → 終了コードと出力イベントを確認すればよい</li>
+</ul>
+<p>どれも、AI に考えてもらう必要のない処理でした。AI を使うと何でも柔軟にこなしてくれるので、つい「AI に頼めばいい」と考えがちですが、決まった手順で済む処理まで AI に任せると、その都度コストが発生します。</p>
+<p><code>codex exec</code> に <code>--json</code> を付けると、実行完了時のイベントに使用トークン数が含まれます（詳細は公式ドキュメントの <a href="https://developers.openai.com/codex/noninteractive">Non-interactive mode</a> を参照）。現在は、Worker を実行するたびに入力（うちキャッシュ）と出力（うち推論）のトークンを確認し、想定外に多い場合は次の指示を出す前に原因を点検するようにしています。</p>
+<p>なお、検証した CLI のバージョン（0.174.0）では、この使用量がそのスレッドの累積値として出力されていました。1 回の実行あたりの使用量を知りたい場合は、前回の値との差分を取る必要があります。こういった数字の意味は、実際の出力で確かめてから使うのが安全です。</p>
+<h2 id="移行の前に必要な機能を検証する">移行の前に、必要な機能を検証する</h2>
+<p>構成を変えるときは、トークンが減ることだけを見て飛びつかないようにしました。新しい方式で次のことができるかを、移行前に一つずつ確認しています。</p>
+<ul>
+<li>Worker の新規起動</li>
+<li>既存スレッドの再開（resume）</li>
+<li>複数 Worker の並列実行</li>
+<li>終了状態の判定</li>
+<li>作業フォルダへの読み書き</li>
+<li>モデルや推論設定の反映</li>
+</ul>
+<p>コストを抑えられたとしても、必要なことができなくなっては意味がありません。実際、resume 時の書き込み権限では想定と違う挙動に遭遇しています（詳細は構成の記事に書きました）。</p>
+<h2 id="得られた教訓">得られた教訓</h2>
+<p>今回の経験から、AI エージェントのコストを考えるうえで大事だと感じたことをまとめます。</p>
+<h3 id="1-worker-本体だけでなく制御の部分のコストも見る">1. Worker 本体だけでなく、制御の部分のコストも見る</h3>
+<p>AI のコストというと、実際に仕事をする AI の推論量に目が行きがちです。しかし複数の AI を組み合わせる構成では、制御・仲介・状態確認のために使われるモデルの負荷が無視できない大きさになることがあります。</p>
+<h3 id="2-トークン数と実際の消費は同じではない">2. 「トークン数」と「実際の消費」は同じではない</h3>
+<p>トークン数には、キャッシュ済みの入力も含まれています。キャッシュされた入力は通常の入力とは扱いが異なることが多いので、表示されたトークン数をそのまま「これだけ利用枠を使った」と読むと、実態とずれることがあります。今回の記事でも、利用枠の変化を金額に換算したり、削減率を断定したりはしていません。</p>
+<h3 id="3-決まった手順には-ai-を使わない">3. 決まった手順には AI を使わない</h3>
+<p>起動・待機・結果取得のように手順が決まっている処理は、スクリプトで直接実行した方が、構成がシンプルになり、コストの面でも有利だと考えています。AI には、AI にしかできない判断を任せるのが良いと思います。</p>
+<h3 id="4-スレッドの再利用は文脈と負荷のトレードオフ">4. スレッドの再利用は「文脈」と「負荷」のトレードオフ</h3>
+<p>同じ Worker のスレッドを再利用すると、前回までの文脈を引き継げるので、毎回説明し直す必要がありません。一方で、履歴が長くなると、再開時に扱う文脈が増え、入力の負荷が大きくなる場合があります。現在は、同じ専門性の続きの仕事は同じ Worker を使い、履歴が膨らみすぎた場合は、必要な前提と結論だけを引き継いだ新しい Worker を使うようにしています。</p>
+<h3 id="5-指示の出し方でも消費は変わる">5. 指示の出し方でも消費は変わる</h3>
+<p>Worker に長い資料を何度も読み直させたり、少しずつ何回も修正を依頼したりすると、そのたびに入力が発生します。一つの仕事は、原則として一つの指示・一回の実行で完結させるようにしました。この点は品質の管理とも深く関わるので、「AI 組織が生み出す成果物の品質をどう管理するか」で詳しく書いています。</p>
+<h2 id="最後に">最後に</h2>
+<p>今回の問題は、仕組みを作った時点では気付きませんでした。実際に業務で動かし、仲介経路の負荷を調べたことで、初めて見えてきたものです。</p>
+<p>AI エージェントを組み合わせる仕組みは、作るだけならそれほど難しくありません。ただ、運用し続けるためには、どこで何にコストがかかっているのかを把握できるようにしておくことが重要だと感じました。</p>
+                
+
+<div class="related-post-title">関連記事</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-10&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-10</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/">
+					Claude と Codex を組み合わせた AI 組織の設計と実装
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-12&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-12</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/ai_organization_quality/">
+					AI 組織が生み出す成果物の品質をどう管理するか
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-09&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-09</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/why_ai_organization/">
+					なぜ僕は AI で「仮想組織」を作ろうと思ったのか
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-13&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-13</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/ai_obsidian_knowledge_work/">
+					AI と Obsidian を活用した知的活動支援環境の構築
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2023-05-25&nbsp;&nbsp;&nbsp;最終更新日: 2023-05-25</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2023/05/whats-is-azshci/">
+					Azure Stack HCI とは何か？
+				</a>
+			</div>
+		</div>
+	
+
+
+
+                
+
+                
+                <hr>
+                <ul class="pager">
+                    
+                    <li class="previous">
+                        <a href="/post/2026/12/claude_codex_architecture/" data-toggle="tooltip" data-placement="top" title="Claude と Codex を組み合わせた AI 組織の設計と実装">&larr;
+                            Previous Post</a>
+                    </li>
+                    
+                    
+                    <li class="next">
+                        <a href="/post/2026/12/ai_organization_quality/" data-toggle="tooltip" data-placement="top" title="AI 組織が生み出す成果物の品質をどう管理するか">Next
+                            Post &rarr;</a>
+                    </li>
+                    
+                </ul>
+                
+
+                
+
+
+
+
+            </div>
+
+            
+            
+            <div class="
+                col-lg-2 col-lg-offset-0
+                visible-lg-block
+                sidebar-container
+                catalog-container">
+                <div class="side-catalog">
+                    <hr class="hidden-sm hidden-xs">
+                    <h5>
+                        <a class="catalog-toggle" href="#">CATALOG</a>
+                    </h5>
+                    <ul class="catalog-body"></ul>
+                </div>
+            </div>
+            
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                
+                
+                <section>
+                    <hr class="hidden-sm hidden-xs">
+                    <h5><a href="/tags/">FEATURED TAGS</a></h5>
+                    <div class="tags">
+                        
+                        
+                        
+                        <a href="/tags/ai" title="ai">
+                            ai
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88" title="ai エージェント">
+                            ai エージェント
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E6%B4%BB%E7%94%A8" title="ai 活用">
+                            ai 活用
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E7%B5%84%E7%B9%94" title="ai 組織">
+                            ai 組織
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/azure-storage" title="azure storage">
+                            azure storage
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/azure-virtual-machines" title="azure virtual machines">
+                            azure virtual machines
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/codex" title="codex">
+                            codex
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/iops" title="iops">
+                            iops
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/microsoft-azure" title="microsoft azure">
+                            microsoft azure
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/premium-ssd" title="premium ssd">
+                            premium ssd
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/standard-hdd" title="standard hdd">
+                            standard hdd
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/standard-ssd" title="standard ssd">
+                            standard ssd
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/windows" title="windows">
+                            windows
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/windows-server" title="windows server">
+                            windows server
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB" title="インストール">
+                            インストール
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97" title="セットアップ">
+                            セットアップ
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </section>
+                
+
+                
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+                    
+                    <li>
+                        <a href="https://x.com/ryukiyoshimatsu">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+
+		            
+                    
+                    
+                    
+                    
+                    
+                    <li>
+                        <a target="_blank" href="https://www.linkedin.com/in/ryukiyoshimatsu/">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+		           
+                    
+                    
+                    
+                    
+                    
+                    
+            
+            
+            
+           
+                   <li>
+                       <a href='' rel="alternate" type="application/rss+xml" title="RyukiY&#39;s Blog" >
+                           <span class="fa-stack fa-lg">
+                               <i class="fas fa-circle fa-stack-2x"></i>
+                               <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+                           </span>
+                       </a>
+                   </li>
+            
+             </ul>
+		<p class="copyright text-muted">
+                    Copyright &copy; RyukiY&#39;s Blog 2026
+                    
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+<script>
+    function loadAsync(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+
+
+
+
+
+<script>
+    
+    if($('#tag_cloud').length !== 0){
+        loadAsync("/js/jquery.tagcloud.js",function(){
+            $.fn.tagcloud.defaults = {
+                
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+
+<script>
+    (function() {
+        function updateTagcloudColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const startColor = isDark ? '#808080' : '#bbbbee';
+            if($('#tag_cloud').length !== 0 && $.fn.tagcloud) {
+                $.fn.tagcloud.defaults = {
+                    color: {start: startColor, end: '#0085a1'},
+                };
+                $('#tag_cloud a').tagcloud();
+            }
+        }
+
+        
+        $(document).ready(function() {
+            updateTagcloudColors();
+        });
+
+        
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'data-theme') {
+                    updateTagcloudColors();
+                }
+            });
+        });
+
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+    })();
+</script>
+
+
+<script>
+    loadAsync("https://cdn.jsdelivr.net/npm/fastclick@1.0.6/lib/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+<script src="/js/theme-toggle.js"></script>
+
+
+
+
+
+
+<script type="text/javascript">
+    function generateCatalog(selector) {
+
+        
+        
+        
+        
+            _containerSelector = 'div.post-container'
+        
+
+        
+        var P = $(_containerSelector), a, n, t, l, i, c;
+        a = P.find('h1,h2,h3,h4,h5,h6');
+
+        
+        $(selector).html('')
+
+        
+        a.each(function () {
+            n = $(this).prop('tagName').toLowerCase();
+            i = "#" + $(this).prop('id');
+            t = $(this).text();
+            c = $('<a href="' + i + '" rel="nofollow" title="' + t + '">' + t + '</a>');
+            l = $('<li class="' + n + '_nav"></li>').append(c);
+            $(selector).append(l);
+        });
+        return true;
+    }
+
+    generateCatalog(".catalog-body");
+
+    
+    $(".catalog-toggle").click((function (e) {
+        e.preventDefault();
+        $('.side-catalog').toggleClass("fold")
+    }))
+
+    
+
+
+    loadAsync("\/js\/jquery.nav.js", function () {
+        $('.catalog-body').onePageNav({
+            currentClass: "active",
+            changeHash: !1,
+            easing: "swing",
+            filter: "",
+            scrollSpeed: 700,
+            scrollOffset: 0,
+            scrollThreshold: .2,
+            begin: null,
+            end: null,
+            scrollChange: null,
+            padding: 80
+        });
+    });
+</script>
+
+
+
+
+
+
+
+</body>
+</html>

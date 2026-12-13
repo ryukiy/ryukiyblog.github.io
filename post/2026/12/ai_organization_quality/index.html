@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <script>
+    (function() {
+        
+        
+        const autoTheme = false;
+        if (autoTheme) {
+            document.documentElement.setAttribute('data-auto-theme', 'true');
+        }
+
+        const theme = localStorage.getItem('cleanwhite-theme') ||
+                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+    })();
+    </script>
+
+    
+    <meta name="google-adsense-account" content="ca-pub-8022500513672072">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8022500513672072"
+     crossorigin="anonymous"></script>
+
+    
+    <meta property="og:site_name" content="RyukiY&#39;s Blog">
+    <meta property="og:type" content="article">
+
+    
+    <meta property="og:image" content="https://blog.ryukiy.net//img/cover.jpg">
+    <meta property="twitter:image" content="https://blog.ryukiy.net//img/cover.jpg" />
+    
+
+    
+    <meta name="title" content="AI 組織が生み出す成果物の品質をどう管理するか" />
+    <meta property="og:title" content="AI 組織が生み出す成果物の品質をどう管理するか" />
+    <meta property="twitter:title" content="AI 組織が生み出す成果物の品質をどう管理するか" />
+    
+
+    
+    <meta name="description" content="AI 組織に仕事を任せて品質が上がらなかった経験から、委任とレビューの運用をどう見直したかをまとめた記事です">
+    <meta property="og:description" content="AI 組織に仕事を任せて品質が上がらなかった経験から、委任とレビューの運用をどう見直したかをまとめた記事です" />
+    <meta property="twitter:description" content="AI 組織に仕事を任せて品質が上がらなかった経験から、委任とレビューの運用をどう見直したかをまとめた記事です" />
+    
+
+    <meta property="og:url" content="https://blog.ryukiy.net/post/2026/12/ai_organization_quality/" />
+
+    
+    <meta property="twitter:card" content="summary" />
+    
+    
+
+    <meta name="keyword"  content="Ryuki Yoshimatsu, 吉松龍輝, Microsoft Azure,Windows,CISSP">
+    <link rel="shortcut icon" href="/img/favicon.ico">
+
+    <title>AI 組織が生み出す成果物の品質をどう管理するか | RyukiY&#39;s Blog</title>
+
+    <link rel="canonical" href="/post/2026/12/ai_organization_quality/">
+
+    
+
+    
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    
+    <link rel="stylesheet" href="/css/hugo-theme-cleanwhite.css">
+
+    
+    <link rel="stylesheet" href="/css/theme-variables.css">
+
+    
+    <link rel="stylesheet" href="/css/zanshang.min.css">
+
+    
+    <link rel="stylesheet" href="/css/font-awesome.all.min.css">
+
+    
+    
+    
+    <link rel="stylesheet" href="https://blog.ryukiy.net/css/mystyle.css">
+
+    
+    <script src="/js/jquery.min.js"></script>
+
+    
+    <script src="/js/bootstrap.min.js"></script>
+
+    
+    <script src="/js/hux-blog.min.js"></script>
+
+    
+    <script src="/js/lazysizes.min.js"></script>
+
+    
+    
+
+</head>
+
+
+
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-NSV7HENVSR"></script>
+      <script>
+        var doNotTrack = false;
+        if ( true ) {
+          var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+          var doNotTrack = (dnt == "1" || dnt == "yes");
+        }
+        if (!doNotTrack) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-NSV7HENVSR');
+        }
+      </script>
+
+
+
+
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+
+    <div class="container-fluid">
+        
+        <div class="navbar-header page-scroll">
+            <button type="button" class="navbar-toggle">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">RyukiY&#39;s Blog</a>
+        </div>
+
+        
+        
+        <div id="huxblog_navbar">
+            <div class="navbar-collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="/">All Posts</a>
+                    </li>
+                    
+                        
+                        <li>
+                            <a href="/categories/strategy/">strategy</a>
+                        </li>
+                        
+                        <li>
+                            <a href="/categories/technology/">technology</a>
+                        </li>
+                        
+                    
+
+		            
+                        <li><a href="/archive//">ARCHIVE</a></li>
+                    
+                        <li><a href="/about/">ABOUT</a></li>
+                    
+                    
+		            <li>
+                        <a href="#" id="theme-toggle" title="Toggle dark mode" style="opacity: 0;">
+                            <i class="fa fa-moon"></i>
+                            <i class="fa fa-sun" style="display: none;"></i>
+                        </a>
+		           </li>
+                    <script>
+                    (function() {
+                        
+                        var theme = localStorage.getItem('cleanwhite-theme') ||
+                                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                        var toggleBtn = document.getElementById('theme-toggle');
+                        if (toggleBtn) {
+                            var moonIcon = toggleBtn.querySelector('.fa-moon');
+                            var sunIcon = toggleBtn.querySelector('.fa-sun');
+
+                            if (theme === 'dark') {
+                                if (moonIcon) moonIcon.style.display = 'none';
+                                if (sunIcon) sunIcon.style.display = 'inline';
+                                toggleBtn.setAttribute('title', 'Switch to light mode');
+                            } else {
+                                if (moonIcon) moonIcon.style.display = 'inline';
+                                if (sunIcon) sunIcon.style.display = 'none';
+                                toggleBtn.setAttribute('title', 'Switch to dark mode');
+                            }
+
+                            
+                            requestAnimationFrame(function() {
+                                toggleBtn.style.transition = 'opacity 0.2s ease';
+                                toggleBtn.style.opacity = '1';
+                            });
+                        }
+                    })();
+                    </script>
+                    
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+    
+</nav>
+<script>
+    
+    
+    
+    var $body   = document.body;
+    var $toggle = document.querySelector('.navbar-toggle');
+    var $navbar = document.querySelector('#huxblog_navbar');
+    var $collapse = document.querySelector('.navbar-collapse');
+
+    $toggle.addEventListener('click', handleMagic)
+    function handleMagic(e){
+        if ($navbar.className.indexOf('in') > 0) {
+        
+            $navbar.className = " ";
+            
+            setTimeout(function(){
+                
+                if($navbar.className.indexOf('in') < 0) {
+                    $collapse.style.height = "0px"
+                }
+            },400)
+        }else{
+        
+            $collapse.style.height = "auto"
+            $navbar.className += " in";
+        }
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        var navLinks = document.querySelectorAll('.navbar-collapse a');
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if ($navbar.className.indexOf('in') > 0) {
+                    
+                    $navbar.className = " ";
+                    setTimeout(function(){
+                        if($navbar.className.indexOf('in') < 0) {
+                            $collapse.style.height = "0px"
+                        }
+                    },400)
+                }
+            });
+        });
+    });
+</script>
+
+
+
+
+<style type="text/css">
+    header.intro-header {
+        background-image: url('/img/cover.jpg')
+    }
+</style>
+
+<header class="intro-header" >
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="post-heading">
+                    <div class="tags">
+                        
+                        <a class="tag" href="/tags/ai" title="AI">
+                            AI
+                        </a>
+                        
+                        <a class="tag" href="/tags/ai-%E6%B4%BB%E7%94%A8" title="AI 活用">
+                            AI 活用
+                        </a>
+                        
+                        <a class="tag" href="/tags/ai-%E7%B5%84%E7%B9%94" title="AI 組織">
+                            AI 組織
+                        </a>
+                        
+                        <a class="tag" href="/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88" title="AI エージェント">
+                            AI エージェント
+                        </a>
+                        
+                        <a class="tag" href="/tags/%E5%93%81%E8%B3%AA%E7%AE%A1%E7%90%86" title="品質管理">
+                            品質管理
+                        </a>
+                        
+                    </div>
+                    <h1>AI 組織が生み出す成果物の品質をどう管理するか</h1>
+                    <h2 class="subheading"></h2>
+                    <span class="meta">
+                        
+                            Posted by 
+                            
+                                Ryuki Yoshimatsu
+                             
+                            on 
+                            Saturday, December 12, 2026
+                            
+                            
+                            
+                            
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+
+
+
+<article>
+    <div class="container">
+        <div class="row">
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                
+                
+
+                <p>AI を組織として動かす仕組みを作り、実際の仕事に使い始めてみて、最初にぶつかった大きな壁は「品質」でした。複数の AI に分担させれば良いものができるだろう、と期待していたのですが、現実はそう簡単ではありませんでした。</p>
+<p>この記事では、品質の面で何がうまくいかなかったのか、原因をどう考えたのか、そして運用をどう変えたのかをまとめます。</p>
+<h2 id="ai-組織に任せた資料が期待した品質に届かなかった">AI 組織に任せた資料が、期待した品質に届かなかった</h2>
+<p>AI 組織に、ある提案資料の作成を任せたことがありました。司令塔の AI が仕事を受け取り、専門ごとの Worker に作業を割り振って、最後に統合する、という流れです。</p>
+<p>ところが、出来上がった資料は期待した品質に届きませんでした。正直なところ、「これなら ChatGPT と直接対話しながら作った方が速い」と感じる場面がありました。</p>
+<p>仕組みとしては、人間の組織のように専門家が分担して作業しているはずです。それなのに、一人の AI と対話して作るより品質が低くなるのはなぜか。ここから原因を考えていきました。</p>
+<h2 id="見えてきた二つの問題">見えてきた二つの問題</h2>
+<p>振り返ってみると、問題は二つの正反対の方向に出ていました。</p>
+<h3 id="1-必要な専門家を使わない">1. 必要な専門家を使わない</h3>
+<p>司令塔が、専門的な判断が必要な場面でも Worker を使わず、自分だけで仕事を済ませてしまうケースがありました。これでは、組織を作った意味がありません。</p>
+<h3 id="2-本文まで丸ごと任せてしまう">2. 本文まで丸ごと任せてしまう</h3>
+<p>逆に、成果物の本文全体を Worker に作らせてしまうケースもありました。司令塔が原典や全体像を十分に確認しないまま Worker の成果物をまとめるだけになると、全体を踏まえた判断が抜け落ちてしまいます。</p>
+<p>人間の組織でいえば、前者は「部下に任せられないマネージャー」、後者は「部下に丸投げするマネージャー」です。どちらも、組織としての成果は上がりません。</p>
+<h2 id="なぜこうなったのか">なぜこうなったのか？</h2>
+<p>では、なぜこうなるのか。考えてみると、次のような原因が思い当たりました。いずれも検証済みの結論ではなく、僕の仮説です。</p>
+<ul>
+<li><strong>指示が薄い</strong>：司令塔から Worker への指示に、目的や前提条件が十分に書かれていない。Worker は与えられた情報の範囲で作業するので、背景が伝わらなければ的外れな成果物になる。</li>
+<li><strong>評価が甘い</strong>：Worker から返ってきた成果物を、司令塔が原典と照らし合わせて十分に評価しないまま次に進めてしまう。</li>
+<li><strong>理解の責任者がいない</strong>：資料の読み込みや論点の整理まで Worker に任せると、全体を理解した上で判断する役割が空白になる。</li>
+</ul>
+<p>運用ルールを追加することも考えましたが、ルールを増やすだけでは問題は解決しないと考えるようになりました。ルールがどれだけ整っていても、そもそもの指示と判断が適切でなければ、良い成果物にはならないからです。</p>
+<p>もう一つ気付いたのは、この品質の問題がトークン消費の問題ともつながっていたことです。長い資料を複数の Worker が繰り返し読む、全文を何度も作り直す、細かい呼び出しを何度も行う。品質が上がらないまま試行回数だけが増え、利用枠も消費していました（トークン消費については「AI エージェントのトークン消費が増大する原因と対策」に書きました）。</p>
+<h2 id="改善後の運用原則">改善後の運用原則</h2>
+<p>そこで、司令塔と Worker の役割分担を根本から見直しました。現在の運用の原則は次のとおりです。</p>
+<h3 id="司令塔が理解し判断し本文を書く">司令塔が理解し、判断し、本文を書く</h3>
+<p>司令塔は、人間からの依頼と関係する資料を自分で読み、目的・前提・制約を理解します。そのうえで論点を整理し、成果物の本文も自分で書きます。原典の読み込みや論点の設計、本文の作成は Worker に丸投げしません。</p>
+<h3 id="worker-は専門的な調査分析検証レビューに使う">Worker は専門的な調査・分析・検証・レビューに使う</h3>
+<p>Worker には、専門性が必要な作業を任せます。たとえば技術的な検証、特定分野の分析、独立した観点からのレビューです。Worker の役割は、司令塔に専門的な材料や指摘を返すことであり、最終成果物の全文作成ではありません。</p>
+<h3 id="必要な情報を必要な粒度で渡す">必要な情報を、必要な粒度で渡す</h3>
+<p>Worker への指示には、依頼の目的、担当する専門性、判断すべき論点、必要な資料、期待する回答、終了条件を一つにまとめて書きます。一方で、案件全体の経緯や資料の全文、他の Worker の回答を無条件に渡すことはしません。情報が少なすぎても多すぎても、良い仕事にはならないからです。</p>
+<h3 id="1-つの依頼は-1-回の実行で完結させる">1 つの依頼は 1 回の実行で完結させる</h3>
+<p>一つの仕事は、原則として一つの指示・一回の実行で完結させます。作業範囲と終了条件を明確に書き、不要な再読込や繰り返しの自己レビュー、細切れの修正をさせないようにしました。</p>
+<h3 id="同じ専門性は同じ-worker-に任せる">同じ専門性は同じ Worker に任せる</h3>
+<p>同じ案件の同じ専門分野の続きの仕事は、同じ Worker（同じスレッド）に任せ、変更点と追加の論点だけを渡します。人間の組織でも、同じ担当者に続きをお願いする方が、毎回別の人に一から説明するより効率的です。</p>
+<h3 id="書き込みは必要なときだけ許可する">書き込みは必要なときだけ許可する</h3>
+<p>Worker の既定の権限は読み取りのみとし、ファイルの書き込みが必要な作業だけ明示的に許可します。専門家に意見を聞きたいだけなのに、資料を書き換えられてしまっては困ります。</p>
+<h3 id="独立したレビューを入れる">独立したレビューを入れる</h3>
+<p>専門家の役割を AI に与えただけでは、専門性が担保されたことにはなりません。品質を左右する記述については、その作成に関わっていない Worker にレビューさせ、指摘箇所・重要度・根拠・修正案だけを返してもらうようにしています。レビュー担当に全文を書き直させることはしません。</p>
+<h2 id="では人間は何をするのか">では、人間は何をするのか？</h2>
+<p>ここまで司令塔と Worker の話をしてきましたが、運用を見直す中で、人間の役割もはっきりしました。人間は Worker を直接操作するのではなく、司令塔との対話を通じて方向性を修正します。</p>
+<p>一回で完璧な成果物が出てくることは期待せず、「ドラフト → レビュー → 改訂」の繰り返しを前提にしています。大事なのは、修正の指示が司令塔に正しく伝わり、司令塔が自分の責任で直せることです。</p>
+<h2 id="何を基準に評価するのか">何を基準に評価するのか？</h2>
+<p>運用を見直したら、それが本当に良くなったのかを確かめる必要があります。AI 組織のやり方が良いのかどうかを判断するときは、成果物の品質だけでなく、次のような観点も意識するようにしています。</p>
+<table>
+	<thead>
+			<tr>
+					<th>観点</th>
+					<th>見ていること</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>成果の品質</td>
+					<td>目的に合っているか、内容は正確か</td>
+			</tr>
+			<tr>
+					<td>理解力</td>
+					<td>依頼の意図や前提を正しく捉えているか</td>
+			</tr>
+			<tr>
+					<td>修正回数</td>
+					<td>何回のやり取りで期待する品質に届いたか</td>
+			</tr>
+			<tr>
+					<td>所要時間</td>
+					<td>完成までにどれくらいかかったか</td>
+			</tr>
+			<tr>
+					<td>トークン</td>
+					<td>入力・出力などの使用量</td>
+			</tr>
+			<tr>
+					<td>人間の拘束時間</td>
+					<td>人間がどれだけ手を動かし、時間を取られたか</td>
+			</tr>
+	</tbody>
+</table>
+<p>特に最後の「人間の拘束時間」は重要です。AI 組織を作った目的は、人間が判断・思考・創造に時間を使えるようにすることでした。品質が高くても、人間がずっと付きっきりでなければならないのでは本末転倒です。</p>
+<h2 id="最後に">最後に</h2>
+<p>AI の数を増やすことと、品質が上がることは同じではありません。これが今回の一番の学びでした。</p>
+<p>品質を決めるのは、委任の質、司令塔の理解とレビュー、そして人間の判断です。どの作業を分担し、どの判断を司令塔に残すのか。これは人間の組織でマネージャーが日々考えていることと、本質的には変わらないのではないかと思います。</p>
+                
+
+<div class="related-post-title">関連記事</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-09&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-09</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/why_ai_organization/">
+					なぜ僕は AI で「仮想組織」を作ろうと思ったのか
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-11&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-11</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/agent_token_optimization/">
+					AI エージェントのトークン消費が増大する原因と対策
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-10&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-10</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/claude_codex_architecture/">
+					Claude と Codex を組み合わせた AI 組織の設計と実装
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2026-12-13&nbsp;&nbsp;&nbsp;最終更新日: 2026-12-13</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2026/12/ai_obsidian_knowledge_work/">
+					AI と Obsidian を活用した知的活動支援環境の構築
+				</a>
+			</div>
+		</div>
+	
+		<div class="postShorten-header">
+			<div class="postShorten-title" itemprop="headline">
+				<small>公開日: 2022-07-06&nbsp;&nbsp;&nbsp;最終更新日: 2022-07-06</small><br>
+				<a class="topmenu-title" href="https://blog.ryukiy.net/post/2022/07/critical-issue/">
+					緊急性が高い障害対策の専門チームで学んだ、緊急案件対応の傾向と対策
+				</a>
+			</div>
+		</div>
+	
+
+
+
+                
+
+                
+                <hr>
+                <ul class="pager">
+                    
+                    <li class="previous">
+                        <a href="/post/2026/12/agent_token_optimization/" data-toggle="tooltip" data-placement="top" title="AI エージェントのトークン消費が増大する原因と対策">&larr;
+                            Previous Post</a>
+                    </li>
+                    
+                    
+                    <li class="next">
+                        <a href="/post/2026/12/ai_obsidian_knowledge_work/" data-toggle="tooltip" data-placement="top" title="AI と Obsidian を活用した知的活動支援環境の構築">Next
+                            Post &rarr;</a>
+                    </li>
+                    
+                </ul>
+                
+
+                
+
+
+
+
+            </div>
+
+            
+            
+            <div class="
+                col-lg-2 col-lg-offset-0
+                visible-lg-block
+                sidebar-container
+                catalog-container">
+                <div class="side-catalog">
+                    <hr class="hidden-sm hidden-xs">
+                    <h5>
+                        <a class="catalog-toggle" href="#">CATALOG</a>
+                    </h5>
+                    <ul class="catalog-body"></ul>
+                </div>
+            </div>
+            
+
+            
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                sidebar-container">
+
+                
+                
+                <section>
+                    <hr class="hidden-sm hidden-xs">
+                    <h5><a href="/tags/">FEATURED TAGS</a></h5>
+                    <div class="tags">
+                        
+                        
+                        
+                        <a href="/tags/ai" title="ai">
+                            ai
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88" title="ai エージェント">
+                            ai エージェント
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E6%B4%BB%E7%94%A8" title="ai 活用">
+                            ai 活用
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/ai-%E7%B5%84%E7%B9%94" title="ai 組織">
+                            ai 組織
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/azure-storage" title="azure storage">
+                            azure storage
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/azure-virtual-machines" title="azure virtual machines">
+                            azure virtual machines
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/codex" title="codex">
+                            codex
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/iops" title="iops">
+                            iops
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/microsoft-azure" title="microsoft azure">
+                            microsoft azure
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/premium-ssd" title="premium ssd">
+                            premium ssd
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/standard-hdd" title="standard hdd">
+                            standard hdd
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/standard-ssd" title="standard ssd">
+                            standard ssd
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/windows" title="windows">
+                            windows
+                        </a>
+                        
+                        
+                        
+                        <a href="/tags/windows-server" title="windows server">
+                            windows server
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB" title="インストール">
+                            インストール
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        <a href="/tags/%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97" title="セットアップ">
+                            セットアップ
+                        </a>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </section>
+                
+
+                
+                
+            </div>
+        </div>
+    </div>
+</article>
+
+
+
+
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <ul class="list-inline text-center">
+                    
+                    
+                    <li>
+                        <a href="https://x.com/ryukiyoshimatsu">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+                    
+                    
+                    
+                    
+
+		            
+                    
+                    
+                    
+                    
+                    
+                    <li>
+                        <a target="_blank" href="https://www.linkedin.com/in/ryukiyoshimatsu/">
+                            <span class="fa-stack fa-lg">
+                                <i class="fas fa-circle fa-stack-2x"></i>
+                                <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
+                            </span>
+                        </a>
+                    </li>
+		           
+                    
+                    
+                    
+                    
+                    
+                    
+            
+            
+            
+           
+                   <li>
+                       <a href='' rel="alternate" type="application/rss+xml" title="RyukiY&#39;s Blog" >
+                           <span class="fa-stack fa-lg">
+                               <i class="fas fa-circle fa-stack-2x"></i>
+                               <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
+                           </span>
+                       </a>
+                   </li>
+            
+             </ul>
+		<p class="copyright text-muted">
+                    Copyright &copy; RyukiY&#39;s Blog 2026
+                    
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+<script>
+    function loadAsync(u, c) {
+      var d = document, t = 'script',
+          o = d.createElement(t),
+          s = d.getElementsByTagName(t)[0];
+      o.src = u;
+      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
+      s.parentNode.insertBefore(o, s);
+    }
+</script>
+
+
+
+
+
+
+<script>
+    
+    if($('#tag_cloud').length !== 0){
+        loadAsync("/js/jquery.tagcloud.js",function(){
+            $.fn.tagcloud.defaults = {
+                
+                color: {start: '#bbbbee', end: '#0085a1'},
+            };
+            $('#tag_cloud a').tagcloud();
+        })
+    }
+</script>
+
+
+<script>
+    (function() {
+        function updateTagcloudColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const startColor = isDark ? '#808080' : '#bbbbee';
+            if($('#tag_cloud').length !== 0 && $.fn.tagcloud) {
+                $.fn.tagcloud.defaults = {
+                    color: {start: startColor, end: '#0085a1'},
+                };
+                $('#tag_cloud a').tagcloud();
+            }
+        }
+
+        
+        $(document).ready(function() {
+            updateTagcloudColors();
+        });
+
+        
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'data-theme') {
+                    updateTagcloudColors();
+                }
+            });
+        });
+
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme']
+        });
+    })();
+</script>
+
+
+<script>
+    loadAsync("https://cdn.jsdelivr.net/npm/fastclick@1.0.6/lib/fastclick.min.js", function(){
+        var $nav = document.querySelector("nav");
+        if($nav) FastClick.attach($nav);
+    })
+</script>
+
+
+<script src="/js/theme-toggle.js"></script>
+
+
+
+
+
+
+<script type="text/javascript">
+    function generateCatalog(selector) {
+
+        
+        
+        
+        
+            _containerSelector = 'div.post-container'
+        
+
+        
+        var P = $(_containerSelector), a, n, t, l, i, c;
+        a = P.find('h1,h2,h3,h4,h5,h6');
+
+        
+        $(selector).html('')
+
+        
+        a.each(function () {
+            n = $(this).prop('tagName').toLowerCase();
+            i = "#" + $(this).prop('id');
+            t = $(this).text();
+            c = $('<a href="' + i + '" rel="nofollow" title="' + t + '">' + t + '</a>');
+            l = $('<li class="' + n + '_nav"></li>').append(c);
+            $(selector).append(l);
+        });
+        return true;
+    }
+
+    generateCatalog(".catalog-body");
+
+    
+    $(".catalog-toggle").click((function (e) {
+        e.preventDefault();
+        $('.side-catalog').toggleClass("fold")
+    }))
+
+    
+
+
+    loadAsync("\/js\/jquery.nav.js", function () {
+        $('.catalog-body').onePageNav({
+            currentClass: "active",
+            changeHash: !1,
+            easing: "swing",
+            filter: "",
+            scrollSpeed: 700,
+            scrollOffset: 0,
+            scrollThreshold: .2,
+            begin: null,
+            end: null,
+            scrollChange: null,
+            padding: 80
+        });
+    });
+</script>
+
+
+
+
+
+
+
+</body>
+</html>
